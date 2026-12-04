@@ -1,5 +1,5 @@
 ﻿using System;
-using Aoc.y2025;
+using Aoc.y2026;
 
 namespace Aoc
 {
@@ -7,7 +7,7 @@ namespace Aoc
     {
         static void Main(string[] args)
         {
-            new Day11().SolveMain();
+            new Day04().Solve();
             Console.ReadKey();
         }
     }
