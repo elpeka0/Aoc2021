@@ -7,7 +7,7 @@ namespace Aoc
     {
         static void Main(string[] args)
         {
-            new Day04().Solve();
+            new Day07().SolveMain();
             Console.ReadKey();
         }
     }
