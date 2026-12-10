@@ -16,6 +16,54 @@ namespace Aoc
 
         private record Link<T>(T Current, Link<T> Previous);
 
+        public static List<T> AStar<T>(T initial, Func<T, IEnumerable<(T, long)>> step, Func<T, bool> done,
+            Func<T, long> heuristic)
+        {
+            var open = new HashSet<T>();
+            var q = new PriorityQueue<T, long>();
+            q.Enqueue(initial, heuristic(initial));
+            var cameFrom = new Dictionary<T, T>();
+            var gScore = new Dictionary<T, long>();
+            gScore[initial] = 0;
+            while (q.TryDequeue(out var next, out _))
+            {
+                if (done(next))
+                {
+                    return ReconstructPath(next);
+                }
+
+                open.Remove(next);
+                foreach (var (n, cost) in step(next))
+                {
+                    var tempScore = gScore.GetWithDefault(next, long.MaxValue) + cost;
+                    if (tempScore < gScore.GetWithDefault(n, long.MaxValue))
+                    {
+                        cameFrom[n] = next;
+                        gScore[n] = tempScore;
+                        if (open.Add(n))
+                        {
+                            q.Enqueue(n, tempScore + heuristic(n));
+                        }
+                    }
+                }
+            }
+
+            return null;
+
+            List<T> ReconstructPath(T node)
+            {
+                var res = new List<T>();
+                while (cameFrom.TryGetValue(node, out var prev))
+                {
+                    res.Add(prev);
+                    node = prev;
+                }
+
+                res.Reverse();
+                return res;
+            }
+        }
+
         public static List<T> Bfs<T>(T initial, Func<T, IEnumerable<T>> step, Func<T, bool> done)
         {
             var queue = new Queue<Link<T>>();
